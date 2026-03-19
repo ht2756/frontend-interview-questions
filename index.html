@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端面试题库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent-1: #f59e0b;
+            --accent-2: #10b981;
+            --accent-3: #ec4899;
+            --accent-4: #06b6d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 去除所有文字下划线 */
+        * {
+            text-decoration: none !important;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent-4) 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-top: 10px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .category-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            flex-shrink: 0;
+        }
+
+        .category-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .category-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .category-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* 其他资料块样式 */
+        .extra-materials {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .material-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .material-card:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .material-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            flex-shrink: 0;
+        }
+
+        .material-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .material-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 992px) {
+            .materials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .category-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .pagination-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .page-link {
+            padding: 5px 10px;
+            background: var(--bg);
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .page-link:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .page-link.single {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .page-link.single:hover {
+            opacity: 0.9;
+        }
+
+        /* 不同分类的颜色主题 */
+        .category-item[data-category="javascript"] .category-icon {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+        .category-item[data-category="css"] .category-icon {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        }
+        .category-item[data-category="html"] .category-icon {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+        }
+        .category-item[data-category="react"] .category-icon {
+            background: linear-gradient(135deg, #06b6d4, #22d3ee);
+        }
+        .category-item[data-category="vue"] .category-icon {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+        .category-item[data-category="algorithm"] .category-icon {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+        .category-item[data-category="network"] .category-icon {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+        }
+        .category-item[data-category="node"] .category-icon {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+        }
+        .category-item[data-category="typescript"] .category-icon {
+            background: linear-gradient(135deg, #3178c6, #5c9ce6);
+        }
+        .category-item[data-category="performance"] .category-icon {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+        .category-item[data-category="security"] .category-icon {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+        }
+        .category-item[data-category="miniprogram"] .category-icon {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+        .category-item[data-category="es6"] .category-icon {
+            background: linear-gradient(135deg, #f59e0b, #fcd34d);
+        }
+        .category-item[data-category="coding"] .category-icon {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+        }
+        .category-item[data-category="design-pattern"] .category-icon {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+        .category-item[data-category="engineering"] .category-icon {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+        }
+
+        @media (max-width: 992px) {
+            .category-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .category-list {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 前端面试题库</h1>
+            <p class="subtitle">系统化学习，高效备战前端面试</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalCategories">16</div>
+                    <div class="stat-label">分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalQuestions">0</div>
+                    <div class="stat-label">题目</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="category-list" id="categoryGrid">
+            <!-- 分类列表将通过 JavaScript 动态生成 -->
+        </div>
+
+        <!-- 其他资料 -->
+        <div class="extra-materials">
+            <h2 class="section-title">📚 其他资料</h2>
+            <div class="materials-grid">
+                <a href="./html/materials.html" class="material-card">
+                    <div class="material-icon">📄</div>
+                    <div class="material-info">
+                        <h3>PDF 资料</h3>
+                        <p>点击查看所有 PDF 文档</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script>
+        // 生成分类卡片
+        function renderCategories() {
+            const grid = document.getElementById('categoryGrid');
+            
+            // 检查数据是否加载
+            if (!window.categoriesData || !Array.isArray(window.categoriesData)) {
+                console.error('数据加载失败，请刷新页面重试');
+                grid.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">数据加载中，请稍候...</div>';
+                setTimeout(renderCategories, 500);
+                return;
+            }
+            
+            const categories = window.categoriesData;
+            let totalQuestions = 0;
+
+            categories.forEach((cat, index) => {
+                totalQuestions += cat.count;
+                const item = document.createElement('div');
+                item.className = 'category-item';
+                item.setAttribute('data-category', cat.id);
+                
+                // 生成分页链接
+                let paginationHtml = '';
+                // 展示 1-总题数 的链接，点击默认进入第1页（1-100）
+                paginationHtml = `<a href="./html/questions.html?category=${cat.id}&start=1&end=100" class="page-link single">1-${cat.count}</a>`;
+
+                item.innerHTML = `
+                    <div class="category-header">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-info">
+                            <h3>${cat.name}</h3>
+                            <div class="category-meta">
+                                <span class="category-hint">
+                                    <span>${cat.hintIcon}</span>
+                                    <span>${cat.hint}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pagination-links">
+                        ${paginationHtml}
+                    </div>
+                `;
+
+                grid.appendChild(item);
+            });
+
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+        }
+
+        // 页面加载时渲染
+        document.addEventListener('DOMContentLoaded', renderCategories);
+    </script>
+</body>
+</html>

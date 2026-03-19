@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF 资料 - 前端面试题库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        * {
+            text-decoration: none !important;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #06b6d4 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            color: #fff;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-top: 10px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 1;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        /* 书本样式 */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .book-item {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .book-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .book-cover {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 4px 8px 8px 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            box-shadow: 
+                -2px 0 0 rgba(0,0,0,0.1) inset,
+                2px 4px 12px rgba(0,0,0,0.15);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .book-item:hover .book-cover {
+            box-shadow: 
+                -2px 0 0 rgba(0,0,0,0.1) inset,
+                4px 8px 24px rgba(0,0,0,0.2);
+        }
+
+        /* 书脊效果 */
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background: linear-gradient(to right, 
+                rgba(255,255,255,0.3) 0%,
+                rgba(255,255,255,0.1) 20%,
+                rgba(0,0,0,0.1) 100%
+            );
+            border-radius: 4px 0 0 4px;
+        }
+
+        /* 书本颜色 */
+        .book-item:nth-child(6n+1) .book-cover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        .book-item:nth-child(6n+2) .book-cover {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        .book-item:nth-child(6n+3) .book-cover {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .book-item:nth-child(6n+4) .book-cover {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+        .book-item:nth-child(6n+5) .book-cover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+        .book-item:nth-child(6n) .book-cover {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        }
+
+        .book-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .book-title {
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.4;
+            word-break: break-word;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../index.html" class="back-link">← 回到首页</a>
+            <h1>📚 PDF 资料</h1>
+            <p class="subtitle">点击书本即可在浏览器中打开 PDF</p>
+        </header>
+
+        <h2 class="section-title">文档列表</h2>
+        <div class="books-grid" id="booksGrid">
+            <!-- PDF 列表将通过 JavaScript 动态生成 -->
+        </div>
+    </div>
+
+    <script>
+        // 从生成的 JSON 文件加载 PDF 列表
+        async function loadPdfList() {
+            try {
+                console.log('正在加载 PDF 列表...');
+                const response = await fetch('../assets/pdf-list.json?v=' + Date.now());
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error('无法加载 PDF 列表: ' + response.status);
+                }
+                const data = await response.json();
+                console.log('加载到的数据:', data);
+                return data.files || [];
+            } catch (error) {
+                console.error('加载 PDF 列表失败:', error);
+                return [];
+            }
+        }
+
+        async function renderBooks() {
+            const grid = document.getElementById('booksGrid');
+            const pdfFiles = await loadPdfList();
+            
+            if (pdfFiles.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">📂</div>
+                        <p>暂无 PDF 文件</p>
+                        <p style="font-size: 0.85rem; margin-top: 8px;">请将 PDF 文件放入 assets/pdf 目录</p>
+                        <p style="font-size: 0.8rem; margin-top: 16px; color: var(--primary);">
+                            💡 提示: 运行 <code>node generate-pdf-list.js</code> 生成列表
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            pdfFiles.forEach(pdf => {
+                const book = document.createElement('div');
+                book.className = 'book-item';
+                book.onclick = () => {
+                    window.open(`../assets/pdf/${pdf.file}`, '_blank');
+                };
+                
+                book.innerHTML = `
+                    <div class="book-cover">
+                        <div class="book-icon">📄</div>
+                        <div class="book-title">${pdf.name}</div>
+                    </div>
+                `;
+                
+                grid.appendChild(book);
+            });
+        }
+
+        // 页面加载时渲染
+        document.addEventListener('DOMContentLoaded', renderBooks);
+    </script>
+</body>
+</html>

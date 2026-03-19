@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题目详情 - 前端面试题库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 去除所有文字下划线 */
+        * {
+            text-decoration: none !important;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            width: 320px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .category-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .question-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .question-item {
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .question-item.active {
+            background: var(--primary);
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            min-width: 28px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .question-item.active .question-number {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .question-text {
+            font-size: 0.9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+
+        .pagination-info {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--bg);
+        }
+
+        .content-header {
+            position: sticky;
+            top: 0;
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .content-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .content-meta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .content-body {
+            padding: 40px;
+        }
+
+        /* 滚动浏览模式样式 */
+        .questions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            scroll-margin-top: 100px;
+        }
+
+        .question-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-number-badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+            flex: 1;
+        }
+
+        .question-content {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .question-content code {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95em;
+            color: var(--primary-dark);
+        }
+
+        .question-content pre code {
+            background: transparent;
+            padding: 0;
+            color: #1e293b;
+        }
+
+        .question-content {
+            line-height: 1.6;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .content-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-content {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 12px;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .code-block {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #1e293b;
+        }
+
+        .content-image {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+        }
+
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+            color: var(--primary-light);
+            margin: 16px 0 8px 0;
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin: 12px 0;
+            padding-left: 24px;
+        }
+
+        .markdown-content li {
+            margin: 6px 0;
+        }
+
+        .markdown-content p {
+            margin: 8px 0;
+        }
+
+        .markdown-content strong {
+            color: var(--primary-light);
+        }
+
+        .markdown-content code {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-dark);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .markdown-content pre {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 12px 0;
+            font-size: 0.8rem;
+        }
+
+        .markdown-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.next {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .nav-btn.next:hover {
+            background: var(--primary-dark);
+        }
+
+        /* 分页导航 */
+        .page-nav {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .page-nav-btn {
+            padding: 6px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .page-nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .page-nav-btn.current {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .empty-state-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        /* 展开/收起图标 */
+        .toggle-icon {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: transform 0.2s;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .question-header {
+            cursor: default;
+            user-select: none;
+        }
+
+        .toggle-icon {
+            display: none;
+        }
+
+        /* 响应式 - 移动端隐藏侧边栏，只展示题目 */
+        @media (max-width: 768px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                width: 100%;
+                height: 100vh;
+            }
+
+            .content-header {
+                padding: 16px 20px;
+            }
+
+            .content-body {
+                padding: 20px;
+            }
+
+            .content-title {
+                font-size: 1.2rem;
+            }
+
+            .question-card {
+                padding: 20px;
+                margin-bottom: 24px;
+            }
+
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                cursor: pointer;
+            }
+
+            .question-title {
+                font-size: 1.1rem;
+            }
+
+            .toggle-icon {
+                display: block;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                transition: transform 0.2s;
+                margin-left: auto;
+                flex-shrink: 0;
+            }
+
+            .question-header.expanded .toggle-icon {
+                transform: rotate(180deg);
+            }
+
+            /* 移动端收起状态 */
+            .question-content.collapsed {
+                display: none;
+            }
+        }
+
+        /* 移动端顶部导航 */
+        .mobile-nav {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-nav {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                padding: 12px 20px;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .mobile-nav a {
+                color: var(--primary);
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="back-link">← 返回分类</a>
+                <h1 class="category-title" id="categoryTitle">加载中...</h1>
+                <div class="category-meta" id="categoryMeta">加载中...</div>
+            </div>
+            
+            <div class="question-list" id="questionList">
+                <!-- 题目列表将通过 JavaScript 动态生成 -->
+            </div>
+            
+            <div class="pagination-info" id="paginationInfo"></div>
+            <div class="page-nav" id="pageNav"></div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 移动端顶部导航 -->
+            <div class="mobile-nav">
+                <a href="../index.html">← 返回分类</a>
+                <a href="../index.html">🏠 回到首页</a>
+            </div>
+            <div class="content-header">
+                <h2 class="content-title" id="contentTitle">请选择一道题目</h2>
+                <div class="content-meta" id="contentMeta"></div>
+            </div>
+            
+            <div class="content-body" id="contentBody">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📚</div>
+                    <div class="empty-state-title">欢迎使用前端面试题库</div>
+                    <p>从左侧列表选择一道题目开始学习</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        // 获取 URL 参数
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                category: params.get('category'),
+                start: parseInt(params.get('start')) || 1,
+                end: parseInt(params.get('end')) || 100,
+                question: parseInt(params.get('question')) || null
+            };
+        }
+
+        // 当前状态
+        let currentCategory = null;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let filteredQuestions = [];
+        let isManualClick = false; // 标记是否手动点击左侧列表
+
+        // 初始化页面
+        function init() {
+            const params = getUrlParams();
+            
+            if (!params.category || !window.categoriesData) {
+                showError('参数错误，请返回首页');
+                return;
+            }
+
+            currentCategory = window.categoriesData.find(c => c.id === params.category);
+            if (!currentCategory) {
+                showError('分类不存在，请返回首页');
+                return;
+            }
+
+            // 获取该分类的题目
+            const allQuestions = window.questionsData[params.category] || [];
+            
+            // 根据实际题目数量调整 end 参数
+            const actualEnd = Math.min(params.end, allQuestions.length);
+            const actualStart = Math.min(params.start, allQuestions.length);
+            
+            // 根据分页参数筛选题目
+            currentQuestions = allQuestions.slice(actualStart - 1, actualEnd);
+            filteredQuestions = [...currentQuestions];
+            
+            // 调试信息
+            console.log('Debug - params:', params);
+            console.log('Debug - allQuestions.length:', allQuestions.length);
+            console.log('Debug - actualStart:', actualStart, 'actualEnd:', actualEnd);
+            console.log('Debug - currentQuestions.length:', currentQuestions.length);
+            console.log('Debug - filteredQuestions.length:', filteredQuestions.length);
+
+            // 更新页面标题
+            document.title = `${currentCategory.name} - 前端面试题库`;
+            
+            // 更新侧边栏头部 - 显示实际题目数量
+            document.getElementById('categoryTitle').textContent = currentCategory.name;
+            document.getElementById('categoryMeta').textContent = 
+                `第 ${actualStart}-${actualEnd} 题 / 共 ${allQuestions.length} 题`;
+
+            // 渲染题目列表
+            renderQuestionList();
+
+            // 渲染分页导航
+            renderPageNav();
+
+            // 渲染所有题目（滚动浏览模式）
+            renderAllQuestions();
+
+            // 如果有指定题目，滚动到该题目
+            if (params.question) {
+                const index = currentQuestions.findIndex(q => q.id === params.question);
+                if (index !== -1) {
+                    setTimeout(() => {
+                        currentQuestionIndex = index;
+                        updateSidebarHighlight(index);
+                        const questionCard = document.getElementById(`question-${index}`);
+                        if (questionCard) {
+                            questionCard.scrollIntoView({ behavior: 'instant', block: 'start' });
+                        }
+                    }, 100);
+                }
+            }
+        }
+
+        // 渲染题目列表
+        function renderQuestionList() {
+            const listEl = document.getElementById('questionList');
+            listEl.innerHTML = '';
+
+            filteredQuestions.forEach((q, index) => {
+                const item = document.createElement('div');
+                item.className = 'question-item';
+                item.dataset.index = index;
+                item.onclick = () => selectQuestion(index);
+
+                // 转义title中的HTML特殊字符
+                const safeTitle = q.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                item.innerHTML = `
+                    <span class="question-number">${q.id}</span>
+                    <span class="question-text">${safeTitle}</span>
+                `;
+
+                listEl.appendChild(item);
+            });
+
+            // 更新分页信息
+            document.getElementById('paginationInfo').textContent = 
+                `显示 ${filteredQuestions.length} 道题目`;
+        }
+
+        // 渲染分页导航
+        function renderPageNav() {
+            const navEl = document.getElementById('pageNav');
+            navEl.innerHTML = '';
+
+            // 使用当前分类的总题目数来计算分页，而不是当前页的最大ID
+            const categoryId = currentCategory ? currentCategory.id : '';
+            const allQuestions = window.questionsData[categoryId] || [];
+            const totalCount = allQuestions.length;
+            const totalPages = Math.ceil(totalCount / 100);
+            const currentStart = parseInt(getUrlParams().start);
+
+            for (let i = 0; i < totalPages; i++) {
+                const start = i * 100 + 1;
+                const end = Math.min((i + 1) * 100, totalCount);
+                
+                const btn = document.createElement('a');
+                btn.className = 'page-nav-btn';
+                btn.href = `./questions.html?category=${currentCategory.id}&start=${start}&end=${end}`;
+                btn.textContent = `${i + 1}`;
+                
+                if (start === currentStart) {
+                    btn.classList.add('current');
+                }
+
+                navEl.appendChild(btn);
+            }
+        }
+
+        // 选择题目
+        function selectQuestion(index) {
+            currentQuestionIndex = index;
+            const question = filteredQuestions[index];
+
+            // 更新列表激活状态
+            document.querySelectorAll('.question-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+
+            // 滚动到可视区域（仅在必要时滚动，避免跳动）
+            const activeItem = document.querySelector('.question-item.active');
+            if (activeItem) {
+                const listEl = document.getElementById('questionList');
+                const itemRect = activeItem.getBoundingClientRect();
+                const listRect = listEl.getBoundingClientRect();
+                
+                // 只有当元素不在可视区域内时才滚动
+                if (itemRect.top < listRect.top || itemRect.bottom > listRect.bottom) {
+                    activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+
+            // 更新 URL
+            const params = getUrlParams();
+            const newUrl = `./questions.html?category=${params.category}&start=${params.start}&end=${params.end}&question=${question.id}`;
+            window.history.replaceState({}, '', newUrl);
+
+            // 渲染题目内容
+            renderQuestionContent(question);
+        }
+
+        // 将 markdown 内容转换为 HTML
+        function markdownToHtml(content) {
+            if (!content) return '';
+            
+            try {
+                // 步骤1: 先提取并暂存代码块，避免内容被转义
+                const codeBlocks = [];
+                content = content.replace(/```([\w-]*)?\n([\s\S]*?)```/g, function(match, lang, code) {
+                    const placeholder = `___CODE_BLOCK_${codeBlocks.length}___`;
+                    // 代码块内容需要转义HTML特殊字符
+                    codeBlocks.push(code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+                    return placeholder;
+                });
+                
+                // 步骤2: 提取并暂存行内代码
+                const inlineCodes = [];
+                content = content.replace(/`([^`]+)`/g, function(match, code) {
+                    const placeholder = `___INLINE_CODE_${inlineCodes.length}___`;
+                    // 行内代码也需要转义
+                    inlineCodes.push(code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+                    return placeholder;
+                });
+                
+                // 步骤3: 转义剩余的HTML特殊字符（普通文本中的<script>等标签）
+                content = content.replace(/&/g, '&amp;');
+                content = content.replace(/</g, '&lt;');
+                content = content.replace(/>/g, '&gt;');
+                
+                // 步骤4: 处理图片引用 ![alt](path)
+                content = content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="content-image">');
+                
+                // 步骤5: 处理粗体
+                content = content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                
+                // 斜体已禁用
+                
+                // 步骤6: 处理无序列表
+                content = content.replace(/^\s*[-*]\s+(.+)$/gm, '<li>$1</li>');
+                content = content.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+                
+                // 步骤7: 处理有序列表
+                content = content.replace(/^\s*\d+\.\s+(.+)$/gm, '<li>$1</li>');
+                
+                // 步骤8: 处理标题
+                content = content.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+                content = content.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+                content = content.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
+                
+                // 步骤9: 处理段落
+                const paragraphs = content.split(/\n\s*\n/);
+                content = paragraphs.map(p => {
+                    p = p.trim();
+                    if (!p) return '';
+                    if (p.startsWith('<')) return p;
+                    return `<p>${p}</p>`;
+                }).join('\n');
+                
+                // 步骤10: 处理换行 - 删除所有br，使用段落间距控制
+                content = content.replace(/\n/g, '');
+                
+                // 步骤11: 恢复代码块
+                codeBlocks.forEach((code, i) => {
+                    content = content.replace(`___CODE_BLOCK_${i}___`, `<pre class="code-block"><code>${code}</code></pre>`);
+                });
+                
+                // 步骤12: 恢复行内代码
+                inlineCodes.forEach((code, i) => {
+                    content = content.replace(`___INLINE_CODE_${i}___`, `<code>${code}</code>`);
+                });
+                
+                return content;
+            } catch (e) {
+                console.error('markdownToHtml error:', e);
+                return '<p>内容解析错误</p>';
+            }
+        }
+
+        // 渲染所有题目内容（滚动浏览模式）
+        function renderAllQuestions() {
+            const params = getUrlParams();
+            document.getElementById('contentTitle').textContent = `${currentCategory.name} - 第 ${params.start}-${params.end} 题`;
+            document.getElementById('contentMeta').innerHTML = '';
+
+            let questionsHtml = '';
+            console.log(`Rendering ${filteredQuestions.length} questions from ${params.start} to ${params.end}`);
+            
+            // 辅助函数：转义模板字符串中的特殊字符
+            function escapeTemplateLiteral(str) {
+                return str.replace(/\$/g, '&#36;');
+            }
+            
+            filteredQuestions.forEach((question, index) => {
+                try {
+                    const contentHtml = markdownToHtml(question.content);
+                    // 转义title中的HTML特殊字符和模板字符串特殊字符
+                    const safeTitle = escapeTemplateLiteral(question.title.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+                    // 转义内容中的模板字符串特殊字符
+                    const safeContent = escapeTemplateLiteral(contentHtml);
+                    questionsHtml += `
+                        <div class="question-card" id="question-${index}" data-index="${index}">
+                            <div class="question-header" onclick="toggleAnswer(${index})">
+                                <span class="question-number-badge">#${question.id}</span>
+                                <h3 class="question-title">${safeTitle}</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="question-content markdown-content">
+                                ${safeContent}
+                            </div>
+                        </div>
+                    `;
+                } catch (e) {
+                    console.error(`Error rendering question ${question.id}:`, e);
+                    const safeTitle = escapeTemplateLiteral(question.title.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+                    questionsHtml += `
+                        <div class="question-card" id="question-${index}" data-index="${index}">
+                            <div class="question-header">
+                                <span class="question-number-badge">#${question.id}</span>
+                                <h3 class="question-title">${safeTitle}</h3>
+                            </div>
+                            <div class="question-content markdown-content">
+                                <p>内容加载失败</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            console.log(`Generated HTML length: ${questionsHtml.length}`);
+
+            const containerHtml = `
+                <div class="questions-container">
+                    ${questionsHtml}
+                </div>
+                <div class="scroll-to-top" onclick="scrollToTop()" title="回到顶部">
+                    ↑
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = containerHtml;
+            
+            // 验证实际渲染的题目卡片数量
+            const renderedCards = document.querySelectorAll('.question-card');
+            console.log(`Actually rendered question cards: ${renderedCards.length}`);
+            if (renderedCards.length !== filteredQuestions.length) {
+                console.error(`Mismatch! Expected ${filteredQuestions.length} cards, but found ${renderedCards.length}`);
+            }
+
+            // 添加滚动监听，高亮左侧当前可见的题目
+            setupScrollSpy();
+            
+            // 初始化移动端展开/收起状态
+            initMobileToggle();
+        }
+        
+        // 初始化移动端展开/收起
+        function initMobileToggle() {
+            // 检测是否为移动端
+            const isMobile = window.innerWidth <= 768;
+            if (isMobile) {
+                // 移动端默认收起答案
+                document.querySelectorAll('.question-card').forEach((card, index) => {
+                    const content = card.querySelector('.question-content');
+                    const header = card.querySelector('.question-header');
+                    if (content && header) {
+                        content.classList.add('collapsed');
+                    }
+                });
+            }
+        }
+        
+        // 展开/收起答案
+        function toggleAnswer(index) {
+            const card = document.getElementById(`question-${index}`);
+            if (!card) return;
+            
+            const content = card.querySelector('.question-content');
+            const header = card.querySelector('.question-header');
+            
+            if (content.classList.contains('collapsed')) {
+                content.classList.remove('collapsed');
+                header.classList.add('expanded');
+            } else {
+                content.classList.add('collapsed');
+                header.classList.remove('expanded');
+                // 收起时滚动到题目顶部
+                card.scrollIntoView({ behavior: 'instant', block: 'start' });
+            }
+        }
+
+        // 滚动监听，高亮当前可见的题目
+        let scrollSpyHandler = null;
+        function setupScrollSpy() {
+            const contentBody = document.querySelector('.main-content');
+            
+            // 移除旧的监听器
+            if (scrollSpyHandler) {
+                contentBody.removeEventListener('scroll', scrollSpyHandler);
+            }
+            
+            // 创建新的监听器
+            scrollSpyHandler = () => {
+                // 如果是手动点击左侧列表触发的滚动，不自动更新高亮
+                if (isManualClick) return;
+                
+                const questionCards = document.querySelectorAll('.question-card');
+                if (questionCards.length === 0) return;
+                
+                let currentIndex = 0;
+                const scrollTop = contentBody.scrollTop;
+                const viewportCenter = scrollTop + contentBody.clientHeight / 3;
+
+                questionCards.forEach((card, index) => {
+                    const rect = card.getBoundingClientRect();
+                    const cardTop = rect.top + scrollTop;
+                    const cardCenter = cardTop + rect.height / 2;
+                    
+                    if (cardCenter <= viewportCenter + 100) {
+                        currentIndex = index;
+                    }
+                });
+
+                // 更新左侧高亮
+                if (currentIndex !== currentQuestionIndex) {
+                    currentQuestionIndex = currentIndex;
+                    updateSidebarHighlight(currentIndex);
+                }
+            };
+            
+            contentBody.addEventListener('scroll', scrollSpyHandler);
+        }
+
+        // 更新左侧高亮
+        function updateSidebarHighlight(index) {
+            document.querySelectorAll('.question-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+
+            // 滚动左侧到可视区域（不跳动）
+            const activeItem = document.querySelector('.question-item.active');
+            if (activeItem) {
+                const listEl = document.getElementById('questionList');
+                const itemRect = activeItem.getBoundingClientRect();
+                const listRect = listEl.getBoundingClientRect();
+                
+                if (itemRect.top < listRect.top || itemRect.bottom > listRect.bottom) {
+                    activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+
+            // 更新 URL
+            const params = getUrlParams();
+            const question = filteredQuestions[index];
+            if (question) {
+                const newUrl = `./questions.html?category=${params.category}&start=${params.start}&end=${params.end}&question=${question.id}`;
+                window.history.replaceState({}, '', newUrl);
+            }
+        }
+
+        // 回到顶部
+        function scrollToTop() {
+            document.querySelector('.main-content').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 选择题目（点击左侧时滚动到对应题目）
+        function selectQuestion(index) {
+            // 检查 index 是否有效
+            if (index < 0 || index >= filteredQuestions.length) {
+                console.warn(`Invalid index: ${index}, total questions: ${filteredQuestions.length}`);
+                return;
+            }
+            
+            isManualClick = true; // 标记为手动点击
+            currentQuestionIndex = index;
+            updateSidebarHighlight(index);
+            
+            // 滚动到对应题目（直接跳转，无动画）
+            const questionCard = document.getElementById(`question-${index}`);
+            if (questionCard) {
+                // 使用 main-content 作为滚动容器
+                const mainContent = document.querySelector('.main-content');
+                const cardTop = questionCard.offsetTop;
+                mainContent.scrollTo({ top: cardTop - 100, behavior: 'instant' });
+            }
+            
+            // 延迟重置标记，确保滚动完成后再恢复 scroll spy
+            setTimeout(() => {
+                isManualClick = false;
+            }, 150);
+        }
+
+        // 显示错误
+        function showError(message) {
+            document.body.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">⚠️</div>
+                    <div class="empty-state-title">出错了</div>
+                    <p>${message}</p>
+                    <a href="../index.html" class="nav-btn" style="margin-top: 20px;">返回首页</a>
+                </div>
+            `;
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
